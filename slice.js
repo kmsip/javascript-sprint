@@ -8,11 +8,12 @@ function extractContent(content, start, end) {
     let endIndex;
 
     if (end !== undefined) {
-        // look for end AFTER start
+        // IMPORTANT: must be AFTER start
         endIndex = content.indexOf(end, startIndex + 1);
 
+        // 🔴 key fix: if start === end and no second occurrence → EMPTY
         if (endIndex === -1) {
-            endIndex = content.length - 1;
+            return empty;
         }
     } else {
         endIndex = content.length - 1;
@@ -20,7 +21,5 @@ function extractContent(content, start, end) {
 
     if (endIndex < startIndex) return empty;
 
-    return isArray
-        ? content.slice(startIndex, endIndex + 1)
-        : content.slice(startIndex, endIndex + 1);
+    return content.slice(startIndex, endIndex + 1);
 }
