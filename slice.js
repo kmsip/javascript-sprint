@@ -8,12 +8,13 @@ function extractContent(content, start, end) {
     let endIndex;
 
     if (end !== undefined) {
-        // IMPORTANT: must be AFTER start
+        // look for end AFTER start
         endIndex = content.indexOf(end, startIndex + 1);
 
-        // 🔴 key fix: if start === end and no second occurrence → EMPTY
         if (endIndex === -1) {
-            return empty;
+            // 🔑 key distinction
+            if (start === end) return empty;
+            endIndex = content.length - 1;
         }
     } else {
         endIndex = content.length - 1;
