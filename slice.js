@@ -1,14 +1,23 @@
 function extractContent(content, start, end) {
-    const isArray = Array.isArray(content);
-    const length = content.length;
+    if (Array.isArray(content)) {
+        const startIndex = content.indexOf(start);
+        if (startIndex === -1) return [];
 
-    let startIndex = start ? content.indexOf(start) : 0;
-    if (startIndex === -1) startIndex = 0;
+        const endIndex = end ? content.indexOf(end, startIndex) : content.length - 1;
+        const safeEnd = endIndex === -1 ? content.length - 1 : endIndex;
 
-    let endIndex = end ? content.indexOf(end, startIndex) : length - 1;
-    if (endIndex === -1) endIndex = length - 1;
+        return content.slice(startIndex, safeEnd + 1);
+    }
 
-    if (isArray) endIndex += 1;
+    if (typeof content === 'string') {
+        const startIndex = content.indexOf(start);
+        if (startIndex === -1) return '';
 
-    return content.slice(startIndex, endIndex + 1);
+        const endIndex = end ? content.indexOf(end, startIndex) : content.length;
+        const safeEnd = endIndex === -1 ? content.length : endIndex;
+
+        return content.slice(startIndex, safeEnd);
+    }
+
+    return null; // not array or string
 }
