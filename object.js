@@ -1,0 +1,1 @@
+const person = new Object(isMarried = false, age = 20, middleName = undefined, firstName = "Anne");
