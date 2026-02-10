@@ -1,19 +1,26 @@
 function extractContent(content, start, end) {
     const isArray = Array.isArray(content);
-    const length = content.length;
 
-    const startIndex = content.indexOf(start);
-    if (startIndex === -1) return isArray ? [] : '';
+    if (isArray) {
+        const startIndex = content.indexOf(start);
+        if (startIndex === -1) return '';
 
-    let endIndex = end ? content.indexOf(end, startIndex) : length - 1;
-    if (endIndex === -1) endIndex = length - 1;
+        const endIndex = content.indexOf(end, startIndex);
+        if (endIndex === -1) return content[startIndex]; // if end not found, return start element
 
-    // If end appears before start → return empty
-    if (endIndex < startIndex) return isArray ? [] : '';
+        return content.slice(startIndex, endIndex + 1).join(',');
+    } else { // string
+        const startIndex = content.indexOf(start);
+        if (startIndex === -1) return '';
 
-    // For arrays, slice is exclusive, so +1 to include end element
-    if (isArray) return content.slice(startIndex, endIndex + 1);
+        let endIndex;
+        if (end) {
+            endIndex = content.indexOf(end, startIndex + 1);
+            if (endIndex === -1) endIndex = content.length - 1;
+        } else {
+            endIndex = content.length - 1;
+        }
 
-    // For strings, slice endIndex +1 to include end character
-    return content.slice(startIndex, endIndex + 1);
+        return content.slice(startIndex, endIndex + 1);
+    }
 }
