@@ -9,7 +9,7 @@ const mathObj = {
         return a % 2 !== 0;
     },
     isStrictlyPositive(a) {
-        return number > 0;
+        return a > 0;
     },
     min(a, b) {
         return a < b ? a : b;
