@@ -4,7 +4,7 @@ function getValueFromKey(object, key) {
 
 function addKeyValuePairs(object, newPairs) {
     return {
-        ...obj,
+        ...object,
         ...newPairs
     };
 }
