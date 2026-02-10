@@ -19,5 +19,5 @@ function extractContent(content, start, end) {
         return content.slice(startIndex, safeEnd);
     }
 
-    return null; // not array or string
+    return null;
 }
