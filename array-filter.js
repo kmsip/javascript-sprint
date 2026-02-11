@@ -4,7 +4,7 @@ function filterOutOddNumbers(numberArray) {
 }
 
 function filterObjectsByNameLength(peopleArray, maxLength) {
-    const result = peopleArray.filter((name) => person.name.length <= maxLength);
+    const result = peopleArray.filter((person) => person.name.length <= maxLength);
     return result;
 }
 
