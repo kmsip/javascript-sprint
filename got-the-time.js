@@ -15,5 +15,5 @@ function printPrettyDate(date) {
     } else {
         amPm = "PM"
     }
-    console.log("Today is " + day + ", " + month + " " + dateNow + ", " + year + ", and the time is " + (hours - 12) + ":" + minutes + ": " + seconds + " " + amPm)
+    console.log("Today is " + day + ", " + month + " " + dateNow + ", " + year + ", and the time is " + hours + ":" + minutes + ":" + seconds + " " + amPm)
 }
