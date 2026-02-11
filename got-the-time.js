@@ -6,9 +6,9 @@ function printPrettyDate(date) {
     const month = months[date.getMonth()];
     const dateNow = date.getDate();
     const year = date.getFullYear();
-    let hours = date.getHours();
-    const minutes = date.getMinutes();
-    const seconds = date.getSeconds();
+    let hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const seconds = date.getSeconds().toString().padStart(2, '0');
     let amPm = ""
     if (hours > 12) {
         amPm = "PM"
