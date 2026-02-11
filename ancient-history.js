@@ -3,13 +3,13 @@ const year = 365 * day;
 const now = Date.now();
 
 function classifyDate(date) {
-    if (date.getMilliseconds() < now - year) {
+    if (date.getTime() < now - year) {
         return "ancient";
     }
-    else if (date.getMilliseconds() <= now) {
+    else if (date.getTime() <= now) {
         return "past";
     }
-    else if (date.getMilliseconds() > now + year) {
+    else if (date.getTime() > now + year) {
         return "distant future";
     }
     else {
