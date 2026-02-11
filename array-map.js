@@ -1,5 +1,6 @@
 function convert2DArrayToObjectArray(array) {
     const result = array.map(({ key, value }) => ({ [key]: value }))
+    return result
 }
 
 const data = [
