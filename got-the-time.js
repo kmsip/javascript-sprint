@@ -6,14 +6,15 @@ function printPrettyDate(date) {
     const month = months[date.getMonth()];
     const dateNow = date.getDate();
     const year = date.getFullYear();
-    const hours = date.getHours();
+    let hours = date.getHours();
     const minutes = date.getMinutes();
     const seconds = date.getSeconds();
     let amPm = ""
-    if (hours < 12) {
-        amPm = "AM"
-    } else {
+    if (hours > 12) {
         amPm = "PM"
+        hours = hours - 12
+    } else {
+        amPm = "AM"
     }
     console.log("Today is " + day + ", " + month + " " + dateNow + ", " + year + ", and the time is " + hours + ":" + minutes + ":" + seconds + " " + amPm)
 }
