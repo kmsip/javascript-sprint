@@ -1,18 +1,19 @@
-const now = Date.now()
+const weekday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 function printPrettyDate(date) {
-    const day = date.getDay();
-    const month = date.getMonth();
+    const day = weekday[date.getDay()];
+    const month = month[date.getMonth()];
     const dateNow = date.getDate();
-    const year = date.getYear();
+    const year = date.getFullYear();
     const hours = date.getHours();
     const minutes = date.getMinutes();
     const seconds = date.getSeconds();
-    const amPm = ""
+    let amPm = ""
     if (hours < 12) {
         amPm = "AM"
     } else {
         amPm = "PM"
     }
-    console.log("Today is " + day + ", " + month + " " + dateNow + ", " + year + ", and the time is " + hours + ": " + minutes + ": " + seconds + " " + amPm)
+    console.log("Today is " + day + ", " + month + " " + dateNow + ", " + year + ", and the time is " + (hours - 12) + ":" + minutes + ": " + seconds + " " + amPm)
 }
