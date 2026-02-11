@@ -1,6 +1,7 @@
 const day = 24 * 60 * 60 * 1000;
 const year = 365 * day;
-const now = Date.now().getMilliseconds();
+const dateNow = Date.now();
+const now = dateNow.getMilliseconds();
 
 
 function classifyDate(date) {
