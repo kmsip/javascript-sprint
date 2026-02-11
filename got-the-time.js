@@ -1,9 +1,9 @@
 const weekday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 function printPrettyDate(date) {
-    let day = weekday[date.getDay()];
-    let month = month[date.getMonth()];
+    const day = weekday[date.getDay()];
+    const month = months[date.getMonth()];
     const dateNow = date.getDate();
     const year = date.getFullYear();
     const hours = date.getHours();
