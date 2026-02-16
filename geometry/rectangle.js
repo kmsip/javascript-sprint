@@ -11,7 +11,6 @@ class Rectangle {
         return 2 * this.width + 2 * this.height;
     }
 }
+const rectangle = new Rectangle(5, 3);
 
 export { Rectangle };
-
-const rectangle = new Rectangle(5, 3);
