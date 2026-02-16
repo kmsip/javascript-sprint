@@ -16,3 +16,5 @@ class Triangle {
 }
 
 const triangle = new Triangle(3, 4, 5);
+
+export { Triangle, triangle };

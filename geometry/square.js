@@ -8,3 +8,5 @@ class Square extends Rectangle {
 }
 const rectangle = new Rectangle(5, 3);
 const square = new Square(4);
+
+export { Square, rectangle, square };
