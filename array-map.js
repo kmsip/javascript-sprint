@@ -14,7 +14,12 @@ console.log(convert2DArrayToObjectArray(data))
 function convertArrayOfObjectsToStrings(array) {
     return array.map(obj => {
         return Object.entries(obj)
-            .map(([key, value]) => `${key}: ${value}`)
+            .map(([key, value]) => {
+                const capitalizedKey =
+                    key[0].toUpperCase() + key.slice(1);
+
+                return `${capitalizedKey}: ${value}`;
+            })
             .join(", ");
     });
 }
