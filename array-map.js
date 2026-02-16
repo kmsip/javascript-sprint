@@ -1,5 +1,5 @@
 function convert2DArrayToObjectArray(array) {
-    const result = array.map(({ key, value }) => ({ [key]: value }))
+    const result = array.map(([key, value]) => ({ [key]: value }))
     return result
 }
 
@@ -12,9 +12,29 @@ const data = [
 console.log(convert2DArrayToObjectArray(data))
 
 function convertArrayOfObjectsToStrings(array) {
-    const result = array.map()
+    return array.map(function (item) {
+        return `Name: ${item.name}, Age: ${item.age}, City: ${item.city}`;
+    })
 }
 
+const objects = [
+    { name: "Alice", age: 30, city: "New York" },
+    { name: "Bob", age: 25, city: "Los Angeles" },
+]
+
+console.log(convertArrayOfObjectsToStrings(objects))
+
 function concatenateStrings(array, maxLength) {
-    const filteredArray = array.map(string => string.length > maxLength)
+    return array.map(string => {
+        if (string.length > maxLength) {
+            return string.slice(0, maxLength) + "...";
+        }
+        else {
+            return string;
+        }
+    })
 }
+
+const strings = ["apple", "banana", "kiwi", "orange", "pineapple"];
+
+console.log(concatenateStrings(strings, 5))
