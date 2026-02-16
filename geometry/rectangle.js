@@ -13,4 +13,4 @@ class Rectangle {
 }
 const rectangle = new Rectangle(5, 3);
 
-export { Rectangle };
+export { Rectangle, rectangle };
