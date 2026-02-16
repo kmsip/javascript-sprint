@@ -12,10 +12,13 @@ const data = [
 console.log(convert2DArrayToObjectArray(data))
 
 function convertArrayOfObjectsToStrings(array) {
-    return array.map(function (item) {
-        return `Name: ${item.name}, Age: ${item.age}, City: ${item.city}`;
-    })
+    return array.map(obj => {
+        return Object.entries(obj)
+            .map(([key, value]) => `${key}: ${value}`)
+            .join(", ");
+    });
 }
+
 
 const objects = [
     { name: "Alice", age: 30, city: "New York" },
