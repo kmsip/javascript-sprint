@@ -1,4 +1,4 @@
-class Retangle {
+class Rectangle {
     constructor(width, height) {
         this.width = width;
         this.height = height;
@@ -12,4 +12,6 @@ class Retangle {
     }
 }
 
-const retangle = new Retangle(5, 3);
+export { Rectangle };
+
+const rectangle = new Rectangle(5, 3);
