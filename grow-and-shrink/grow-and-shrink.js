@@ -18,10 +18,9 @@ for (let i = 65; i <= 90; i++) {
 
     letter.addEventListener("click", function () {
         letters[selectedIndex].classList.remove("selected");
-
         selectedIndex = index;
-
         letters[selectedIndex].classList.add("selected");
+        letters[selectedIndex].style.fontSize = fontSizes[selectedIndex] + "px";
     });
 
     letterContainer.appendChild(letter);
@@ -34,6 +33,8 @@ const letters = document.querySelectorAll(".letter");
 let selectedIndex = 0;
 
 let currentFontSize = 14;
+let fontSizes = new Array(26).fill(14);
+
 
 // create and add buttons
 const buttonContainer = document.createElement("div");
@@ -47,6 +48,8 @@ prevButton.addEventListener("click", function () {
     letters[selectedIndex].classList.remove("selected");
     selectedIndex = (selectedIndex - 1 + 26) % 26;
     letters[selectedIndex].classList.add("selected");
+    letters[selectedIndex].style.fontSize = fontSizes[selectedIndex] + "px";
+
 });
 
 const nextButton = document.createElement("button");
@@ -57,6 +60,8 @@ nextButton.addEventListener("click", function () {
     letters[selectedIndex].classList.remove("selected");
     selectedIndex = (selectedIndex + 1) % 26;
     letters[selectedIndex].classList.add("selected");
+    letters[selectedIndex].style.fontSize = fontSizes[selectedIndex] + "px";
+
 });
 
 const decreaseButton = document.createElement("button");
@@ -64,9 +69,9 @@ decreaseButton.textContent = "-";
 decreaseButton.id = "decrease";
 
 decreaseButton.addEventListener("click", function () {
-    if (currentFontSize > 10) {
-        currentFontSize -= 2;
-        letters[selectedIndex].style.fontSize = currentFontSize + "px";
+    if (fontSizes[selectedIndex] > 10) {
+        fontSizes[selectedIndex] -= 2;
+        letters[selectedIndex].style.fontSize = fontSizes[selectedIndex] + "px";
     }
 });
 
@@ -75,9 +80,9 @@ increaseButton.textContent = "+";
 increaseButton.id = "increase";
 
 increaseButton.addEventListener("click", function () {
-    if (currentFontSize < 26) {
-        currentFontSize += 2;
-        letters[selectedIndex].style.fontSize = currentFontSize + "px";
+    if (fontSizes[selectedIndex] < 26) {
+        fontSizes[selectedIndex] += 2;
+        letters[selectedIndex].style.fontSize = fontSizes[selectedIndex] + "px";
     }
 });
 
