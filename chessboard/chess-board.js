@@ -19,8 +19,14 @@ function initializeChessboard() {
 
             square.addEventListener("click", function () {
 
+                if (selectedSquare === square) { // kui vajutad uuesti samale ruudule, mis on juba punane
+                    square.classList.remove("red");
+                    selectedSquare = null;
+                    return;
+                }
+
                 if (selectedSquare) {
-                    selectedSquare.classList.remove("red"); // kui juba oli vajutatud, võtab punase ära
+                    selectedSquare.classList.remove("red"); // kui juba oli vajutatud, võtab eelmiselt punase ära
                 }
 
                 square.classList.add("red"); // vajutusel teeb punaseks
