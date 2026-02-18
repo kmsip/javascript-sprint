@@ -1,0 +1,19 @@
+.bold {
+    font-weight: bold;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.underline {
+    font: underline;
+}
+
+.white {
+    background-color: white;
+}
+
+.highlight {
+    background-color: yellow;
+}
