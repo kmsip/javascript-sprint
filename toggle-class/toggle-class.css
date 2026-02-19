@@ -7,7 +7,7 @@
 }
 
 .underline {
-    font: underline;
+    text-decoration-line: underline;
 }
 
 .white {
