@@ -37,7 +37,6 @@ document.addEventListener("mousemove", function (event) {
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    // Already trapped
     if (currentCharacter.classList.contains("trapped")) {
         if (!insideJail) {
             currentCharacter.classList.remove("follow");
@@ -45,14 +44,12 @@ document.addEventListener("mousemove", function (event) {
             return;
         }
     } else if (insideJail) {
-        // Newly entered jail
         currentCharacter.classList.add("trapped");
     }
 
-    // Move character if following
     if (currentCharacter.classList.contains("follow")) {
-        currentCharacter.style.left = (centerX - 20) + "px";
-        currentCharacter.style.top = (centerY - 20) + "px";
+        currentCharacter.style.left = (centerX - CHARACTER_SIZE / 2) + "px";
+        currentCharacter.style.top = (centerY - CHARACTER_SIZE / 2) + "px";
     }
 });
 
@@ -76,32 +73,39 @@ document.addEventListener("keydown", function (event) {
 // CREATE CHARACTER
 // ============================
 
+const CHARACTER_SIZE = 40;
+
 function createCharacter(letter) {
     if (currentCharacter) currentCharacter.classList.remove("follow");
 
     const div = document.createElement("div");
     div.classList.add("character", "follow");
     div.textContent = letter;
-
     document.body.appendChild(div);
     currentCharacter = div;
 
-    // Position box so center = pointer
-    currentCharacter.style.left = (mouseX - 20) + "px";
-    currentCharacter.style.top = (mouseY - 20) + "px";
-
-    // Check if pointer (center) is inside jail
     const jailRect = inside.getBoundingClientRect();
-    const centerX = mouseX;
-    const centerY = mouseY;
 
+    let centerX = mouseX;
+    let centerY = mouseY;
+
+    // Check if pointer is inside jail
     if (centerX >= jailRect.left &&
         centerX <= jailRect.right &&
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom) {
-        // pointer inside → immediately trapped
+
+        // Trapped immediately
         currentCharacter.classList.add("trapped");
+
+        // Clamp the character’s center inside jail
+        centerX = Math.min(Math.max(centerX, jailRect.left), jailRect.right);
+        centerY = Math.min(Math.max(centerY, jailRect.top), jailRect.bottom);
     }
+
+    // Position character box so its center = pointer
+    currentCharacter.style.left = (centerX - CHARACTER_SIZE / 2) + "px";
+    currentCharacter.style.top = (centerY - CHARACTER_SIZE / 2) + "px";
 }
 
 // ============================
