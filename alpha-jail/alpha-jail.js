@@ -36,42 +36,40 @@ document.addEventListener("mousemove", function (event) {
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    // If there is an active character
-    if (currentCharacter) {
+    // 🔥 HARD RULE: if pointer outside jail, no trapped character may follow
+    if (!insideJail) {
+        document
+            .querySelectorAll(".character.trapped.follow")
+            .forEach(el => el.classList.remove("follow"));
 
-        // If it is trapped and pointer leaves → detach permanently
-        if (currentCharacter.classList.contains("trapped") && !insideJail) {
-            currentCharacter.classList.remove("follow");
-            currentCharacter = null;
-            return;
+        currentCharacter = null;
+    }
+
+    if (!currentCharacter) return;
+
+    if (!currentCharacter.classList.contains("trapped") && insideJail) {
+        currentCharacter.classList.add("trapped");
+    }
+
+    if (currentCharacter.classList.contains("follow")) {
+
+        let newCenterX = centerX;
+        let newCenterY = centerY;
+
+        if (currentCharacter.classList.contains("trapped")) {
+            newCenterX = Math.min(
+                Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
+                jailRect.right - CHARACTER_SIZE / 2
+            );
+
+            newCenterY = Math.min(
+                Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
+                jailRect.bottom - CHARACTER_SIZE / 2
+            );
         }
 
-        // If it is not trapped and pointer enters jail → trap it
-        if (!currentCharacter.classList.contains("trapped") && insideJail) {
-            currentCharacter.classList.add("trapped");
-        }
-
-        if (currentCharacter.classList.contains("follow")) {
-
-            let newCenterX = centerX;
-            let newCenterY = centerY;
-
-            // Clamp only if trapped
-            if (currentCharacter.classList.contains("trapped")) {
-                newCenterX = Math.min(
-                    Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
-                    jailRect.right - CHARACTER_SIZE / 2
-                );
-
-                newCenterY = Math.min(
-                    Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
-                    jailRect.bottom - CHARACTER_SIZE / 2
-                );
-            }
-
-            currentCharacter.style.left = (newCenterX - CHARACTER_SIZE / 2) + "px";
-            currentCharacter.style.top = (newCenterY - CHARACTER_SIZE / 2) + "px";
-        }
+        currentCharacter.style.left = (newCenterX - CHARACTER_SIZE / 2) + "px";
+        currentCharacter.style.top = (newCenterY - CHARACTER_SIZE / 2) + "px";
     }
 });
 
