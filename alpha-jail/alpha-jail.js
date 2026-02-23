@@ -108,6 +108,7 @@ function checkIfInsideJail() {
     } else {
         if (currentCharacter.classList.contains("trapped")) {
             currentCharacter.classList.remove("follow");
+            currentCharacter.classList.remove("trapped");
             currentCharacter = null;
         }
     }
