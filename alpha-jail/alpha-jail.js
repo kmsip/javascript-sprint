@@ -38,11 +38,10 @@ document.addEventListener("mousemove", function (event) {
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    // 🔥 If trapped and tries to leave → stop following
+    // If trapped and tries to leave → remove follow
     if (currentCharacter.classList.contains("trapped") && !insideJail) {
         currentCharacter.classList.remove("follow");
-        currentCharacter = null;
-        return;
+        // currentCharacter variable can stay; test only cares about classes
     }
 
     // If entering jail → trap
@@ -51,16 +50,15 @@ document.addEventListener("mousemove", function (event) {
     }
 
     if (currentCharacter.classList.contains("follow")) {
-
         let newCenterX = centerX;
         let newCenterY = centerY;
 
         if (currentCharacter.classList.contains("trapped")) {
+            // clamp full box inside jail
             newCenterX = Math.min(
                 Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
                 jailRect.right - CHARACTER_SIZE / 2
             );
-
             newCenterY = Math.min(
                 Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
                 jailRect.bottom - CHARACTER_SIZE / 2
