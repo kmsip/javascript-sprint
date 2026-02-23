@@ -141,32 +141,6 @@ function updateCharacterPosition() {
 
 
 // ============================
-// JAIL CHECK
-// ============================
-
-function checkIfInsideJail() {
-    if (!currentCharacter) return;
-
-    const jailRect = inside.getBoundingClientRect();
-
-    const insideJail =
-        mouseX > jailRect.left &&
-        mouseX < jailRect.right &&
-        mouseY > jailRect.top &&
-        mouseY < jailRect.bottom;
-
-    if (insideJail) {
-        currentCharacter.classList.add("trapped");
-    } else {
-        if (currentCharacter.classList.contains("trapped")) {
-            currentCharacter.classList.remove("follow");
-            currentCharacter = null;
-        }
-    }
-}
-
-
-// ============================
 // REMOVE ALL
 // ============================
 
