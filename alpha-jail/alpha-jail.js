@@ -37,36 +37,29 @@ document.addEventListener("mousemove", function (event) {
         mouseY > jailRect.top &&
         mouseY < jailRect.bottom;
 
-    // If already trapped and trying to leave jail
-    if (currentCharacter.classList.contains("trapped") && !insideJail) {
+    // If character is already trapped
+    if (currentCharacter.classList.contains("trapped")) {
 
-        // Clamp position to jail edge
-        const clampedX = Math.min(
-            Math.max(mouseX, jailRect.left),
-            jailRect.right
-        );
+        // If pointer leaves jail → detach immediately
+        if (!insideJail) {
+            currentCharacter.classList.remove("follow");
+            currentCharacter = null;
+            return;
+        }
 
-        const clampedY = Math.min(
-            Math.max(mouseY, jailRect.top),
-            jailRect.bottom
-        );
-
-        currentCharacter.style.left = (clampedX - 20) + "px";
-        currentCharacter.style.top = (clampedY - 20) + "px";
-
-        currentCharacter.classList.remove("follow");
-        currentCharacter = null;
-
+        // If still inside jail → move normally
+        currentCharacter.style.left = (mouseX - 20) + "px";
+        currentCharacter.style.top = (mouseY - 20) + "px";
         return;
     }
 
-    // If entering jail
+    // If not trapped yet
     if (insideJail) {
         currentCharacter.classList.add("trapped");
     }
 
-    // Move only if following
-    if (currentCharacter && currentCharacter.classList.contains("follow")) {
+    // Move while following
+    if (currentCharacter.classList.contains("follow")) {
         currentCharacter.style.left = (mouseX - 20) + "px";
         currentCharacter.style.top = (mouseY - 20) + "px";
     }
