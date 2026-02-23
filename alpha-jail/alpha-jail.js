@@ -29,11 +29,29 @@ document.addEventListener("mousemove", function (event) {
 
     if (!currentCharacter) return;
 
-    if (currentCharacter.classList.contains("follow")) {
-        updateCharacterPosition();
+    const jailRect = inside.getBoundingClientRect();
+
+    const insideJail =
+        mouseX > jailRect.left &&
+        mouseX < jailRect.right &&
+        mouseY > jailRect.top &&
+        mouseY < jailRect.bottom;
+
+    if (!insideJail && currentCharacter.classList.contains("trapped")) {
+        currentCharacter.classList.remove("follow");
+        currentCharacter.classList.remove("trapped");
+        currentCharacter = null;
+        return;
     }
 
-    checkIfInsideJail();
+    if (insideJail) {
+        currentCharacter.classList.add("trapped");
+    }
+
+    if (currentCharacter && currentCharacter.classList.contains("follow")) {
+        currentCharacter.style.left = (mouseX - 20) + "px";
+        currentCharacter.style.top = (mouseY - 20) + "px";
+    }
 });
 
 
