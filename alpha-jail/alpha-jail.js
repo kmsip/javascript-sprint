@@ -39,10 +39,13 @@ document.addEventListener("mousemove", function (event) {
 
     if (currentCharacter.classList.contains("trapped")) {
         if (!insideJail) {
+
             currentCharacter.classList.remove("follow");
+
             currentCharacter = null;
             return;
         }
+
     } else if (insideJail) {
         currentCharacter.classList.add("trapped");
     }
@@ -76,7 +79,8 @@ document.addEventListener("keydown", function (event) {
 const CHARACTER_SIZE = 40;
 
 function createCharacter(letter) {
-    if (currentCharacter) currentCharacter.classList.remove("follow");
+    document.querySelectorAll(".character.follow")
+        .forEach(el => el.classList.remove("follow"));
 
     const div = document.createElement("div");
     div.classList.add("character", "follow");
