@@ -1,0 +1,45 @@
+:root {
+    --orange: orange;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+}
+
+.zone {
+    width: 50%;
+    height: 100vh;
+    position: relative;
+}
+
+.outside {
+    background-color: lightblue;
+}
+
+.inside {
+    background-color: lightgray;
+    border-left: 3px solid black;
+}
+
+.character {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.follow {
+    /* used just to identify current character */
+}
+
+.trapped {
+    background: var(--orange);
+}
