@@ -51,8 +51,25 @@ document.addEventListener("mousemove", function (event) {
     }
 
     if (currentCharacter.classList.contains("follow")) {
-        currentCharacter.style.left = (centerX - CHARACTER_SIZE / 2) + "px";
-        currentCharacter.style.top = (centerY - CHARACTER_SIZE / 2) + "px";
+
+        let newCenterX = centerX;
+        let newCenterY = centerY;
+
+        if (currentCharacter.classList.contains("trapped")) {
+            // Clamp so FULL BOX stays inside jail
+            newCenterX = Math.min(
+                Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
+                jailRect.right - CHARACTER_SIZE / 2
+            );
+
+            newCenterY = Math.min(
+                Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
+                jailRect.bottom - CHARACTER_SIZE / 2
+            );
+        }
+
+        currentCharacter.style.left = (newCenterX - CHARACTER_SIZE / 2) + "px";
+        currentCharacter.style.top = (newCenterY - CHARACTER_SIZE / 2) + "px";
     }
 });
 
