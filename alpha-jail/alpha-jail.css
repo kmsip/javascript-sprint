@@ -4,36 +4,29 @@
 
 body {
     margin: 0;
+    width: 100vw;
     height: 100vh;
-    display: flex;
 }
 
 .zone {
-    width: 50%;
+    position: absolute;
+    top: 0;
     height: 100vh;
-    position: relative;
+    width: 50vw;
 }
 
 .outside {
-    background-color: lightblue;
+    left: 0;
 }
 
 .inside {
-    background-color: lightgray;
-    border-left: 3px solid black;
+    left: 50vw;
 }
 
 .character {
     position: absolute;
     width: 40px;
     height: 40px;
-    background: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    border-radius: 5px;
-    pointer-events: none;
 }
 
 .follow {

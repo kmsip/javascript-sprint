@@ -1,54 +1,45 @@
-// mouse movement
+// create zones dynamically
+const outside = document.createElement("div");
+outside.classList.add("zone", "outside");
+
+const inside = document.createElement("div");
+inside.classList.add("zone", "inside");
+
+document.body.appendChild(outside);
+document.body.appendChild(inside);
+
+
+// ============================
+// STATE
+// ============================
 
 let mouseX = 0;
 let mouseY = 0;
+let currentCharacter = null;
+
+
+// ============================
+// MOUSE MOVE (ONLY ONE LISTENER)
+// ============================
 
 document.addEventListener("mousemove", function (event) {
+
     mouseX = event.clientX;
     mouseY = event.clientY;
 
-    if (currentCharacter) {
-        currentCharacter.style.left = mouseX - 20 + "px";
-        currentCharacter.style.top = mouseY - 20 + "px";
+    if (!currentCharacter) return;
+
+    if (currentCharacter.classList.contains("follow")) {
+        updateCharacterPosition();
     }
 
-    let jail = document.querySelector(".inside");
-    let jailRect = jail.getBoundingClientRect();
-
-    if (currentCharacter) {
-
-        if (
-            mouseX > jailRect.left &&
-            mouseX < jailRect.right &&
-            mouseY > jailRect.top &&
-            mouseY < jailRect.bottom
-        ) {
-            currentCharacter.classList.add("trapped");
-        }
-    }
-
-    if (currentCharacter) {
-
-        let insideJail =
-            mouseX > jailRect.left &&
-            mouseX < jailRect.right &&
-            mouseY > jailRect.top &&
-            mouseY < jailRect.bottom;
-
-        if (insideJail) {
-            currentCharacter.classList.add("trapped");
-        } else {
-            if (currentCharacter.classList.contains("trapped")) {
-                currentCharacter.classList.remove("follow");
-                currentCharacter = null;
-            }
-        }
-    }
+    checkIfInsideJail();
 });
 
-// keyboard press
 
-let currentCharacter = null;
+// ============================
+// KEYBOARD
+// ============================
 
 document.addEventListener("keydown", function (event) {
 
@@ -61,30 +52,73 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
-// create character
+
+// ============================
+// CREATE CHARACTER
+// ============================
 
 function createCharacter(letter) {
 
-    // detach old character
     if (currentCharacter) {
         currentCharacter.classList.remove("follow");
     }
 
-    let div = document.createElement("div");
+    const div = document.createElement("div");
     div.classList.add("character", "follow");
     div.textContent = letter;
 
     document.body.appendChild(div);
 
     currentCharacter = div;
+
+    updateCharacterPosition();
+    checkIfInsideJail();
 }
 
-// remove everything 
+
+// ============================
+// POSITION UPDATE
+// ============================
+
+function updateCharacterPosition() {
+    if (!currentCharacter) return;
+
+    currentCharacter.style.left = (mouseX - 20) + "px";
+    currentCharacter.style.top = (mouseY - 20) + "px";
+}
+
+
+// ============================
+// JAIL CHECK
+// ============================
+
+function checkIfInsideJail() {
+    if (!currentCharacter) return;
+
+    const jailRect = inside.getBoundingClientRect();
+
+    const insideJail =
+        mouseX > jailRect.left &&
+        mouseX < jailRect.right &&
+        mouseY > jailRect.top &&
+        mouseY < jailRect.bottom;
+
+    if (insideJail) {
+        currentCharacter.classList.add("trapped");
+    } else {
+        if (currentCharacter.classList.contains("trapped")) {
+            currentCharacter.classList.remove("follow");
+            currentCharacter = null;
+        }
+    }
+}
+
+
+// ============================
+// REMOVE ALL
+// ============================
 
 function removeAllCharacters() {
-    let all = document.querySelectorAll(".character");
-    all.forEach(function (char) {
-        char.remove();
-    });
+    document.querySelectorAll(".character").forEach(char => char.remove());
     currentCharacter = null;
 }
