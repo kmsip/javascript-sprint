@@ -30,35 +30,37 @@ document.addEventListener("mousemove", function (event) {
     if (!currentCharacter) return;
 
     const jailRect = inside.getBoundingClientRect();
+    const jailLeft = jailRect.left;
 
-    const insideJail =
-        mouseX > jailRect.left &&
-        mouseX < jailRect.right &&
-        mouseY > jailRect.top &&
-        mouseY < jailRect.bottom;
+    const centerInsideJail = mouseX >= jailLeft;
 
-    // If character is already trapped
+    // If already trapped
     if (currentCharacter.classList.contains("trapped")) {
 
-        // If pointer leaves jail → detach immediately
-        if (!insideJail) {
+        // If center leaves jail → lock at border
+        if (!centerInsideJail) {
+
+            // Clamp center to border
+            currentCharacter.style.left = (jailLeft - 20) + "px";
+            currentCharacter.style.top = (mouseY - 20) + "px";
+
             currentCharacter.classList.remove("follow");
             currentCharacter = null;
             return;
         }
 
-        // If still inside jail → move normally
+        // Still inside jail → follow normally
         currentCharacter.style.left = (mouseX - 20) + "px";
         currentCharacter.style.top = (mouseY - 20) + "px";
         return;
     }
 
-    // If not trapped yet
-    if (insideJail) {
+    // Not trapped yet
+    if (centerInsideJail) {
         currentCharacter.classList.add("trapped");
     }
 
-    // Move while following
+    // Follow pointer
     if (currentCharacter.classList.contains("follow")) {
         currentCharacter.style.left = (mouseX - 20) + "px";
         currentCharacter.style.top = (mouseY - 20) + "px";
