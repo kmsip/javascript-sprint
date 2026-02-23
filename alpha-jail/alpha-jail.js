@@ -26,50 +26,52 @@ document.addEventListener("mousemove", function (event) {
     mouseX = event.clientX;
     mouseY = event.clientY;
 
-    if (!currentCharacter) return;
-
     const jailRect = inside.getBoundingClientRect();
     const centerX = mouseX;
     const centerY = mouseY;
 
-    const insideJail = centerX >= jailRect.left &&
+    const insideJail =
+        centerX >= jailRect.left &&
         centerX <= jailRect.right &&
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    if (currentCharacter.classList.contains("trapped")) {
-        if (!insideJail) {
+    // If there is an active character
+    if (currentCharacter) {
 
+        // If it is trapped and pointer leaves → detach permanently
+        if (currentCharacter.classList.contains("trapped") && !insideJail) {
             currentCharacter.classList.remove("follow");
-
             currentCharacter = null;
             return;
         }
 
-    } else if (insideJail) {
-        currentCharacter.classList.add("trapped");
-    }
-
-    if (currentCharacter.classList.contains("follow")) {
-
-        let newCenterX = centerX;
-        let newCenterY = centerY;
-
-        if (currentCharacter.classList.contains("trapped")) {
-            // Clamp so FULL BOX stays inside jail
-            newCenterX = Math.min(
-                Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
-                jailRect.right - CHARACTER_SIZE / 2
-            );
-
-            newCenterY = Math.min(
-                Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
-                jailRect.bottom - CHARACTER_SIZE / 2
-            );
+        // If it is not trapped and pointer enters jail → trap it
+        if (!currentCharacter.classList.contains("trapped") && insideJail) {
+            currentCharacter.classList.add("trapped");
         }
 
-        currentCharacter.style.left = (newCenterX - CHARACTER_SIZE / 2) + "px";
-        currentCharacter.style.top = (newCenterY - CHARACTER_SIZE / 2) + "px";
+        if (currentCharacter.classList.contains("follow")) {
+
+            let newCenterX = centerX;
+            let newCenterY = centerY;
+
+            // Clamp only if trapped
+            if (currentCharacter.classList.contains("trapped")) {
+                newCenterX = Math.min(
+                    Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
+                    jailRect.right - CHARACTER_SIZE / 2
+                );
+
+                newCenterY = Math.min(
+                    Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
+                    jailRect.bottom - CHARACTER_SIZE / 2
+                );
+            }
+
+            currentCharacter.style.left = (newCenterX - CHARACTER_SIZE / 2) + "px";
+            currentCharacter.style.top = (newCenterY - CHARACTER_SIZE / 2) + "px";
+        }
     }
 });
 
