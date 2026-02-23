@@ -119,8 +119,15 @@ function createCharacter(letter) {
         currentCharacter.classList.add("trapped");
 
         // Clamp the character’s center inside jail
-        centerX = Math.min(Math.max(centerX, jailRect.left), jailRect.right);
-        centerY = Math.min(Math.max(centerY, jailRect.top), jailRect.bottom);
+        centerX = Math.min(
+            Math.max(centerX, jailRect.left + CHARACTER_SIZE / 2),
+            jailRect.right - CHARACTER_SIZE / 2
+        );
+
+        centerY = Math.min(
+            Math.max(centerY, jailRect.top + CHARACTER_SIZE / 2),
+            jailRect.bottom - CHARACTER_SIZE / 2
+        );
     }
 
     // Position character box so its center = pointer
