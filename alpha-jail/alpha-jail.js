@@ -23,44 +23,42 @@ let currentCharacter = null;
 // ============================
 
 document.addEventListener("mousemove", function (event) {
-
     mouseX = event.clientX;
     mouseY = event.clientY;
 
     if (!currentCharacter) return;
 
     const jailRect = inside.getBoundingClientRect();
-    const jailLeft = jailRect.left;
+    const centerX = mouseX;
+    const centerY = mouseY;
 
-    const centerInsideJail = mouseX >= jailLeft;
+    const insideJail =
+        centerX >= jailRect.left &&
+        centerX <= jailRect.right &&
+        centerY >= jailRect.top &&
+        centerY <= jailRect.bottom;
 
-    // If already trapped
+    // Already trapped
     if (currentCharacter.classList.contains("trapped")) {
-
-        // If center leaves jail → lock at border
-        if (!centerInsideJail) {
-
-            // Clamp center to border
-            currentCharacter.style.left = (jailLeft - 20) + "px";
-            currentCharacter.style.top = (mouseY - 20) + "px";
-
+        if (!insideJail) {
+            // Detach immediately at border
             currentCharacter.classList.remove("follow");
             currentCharacter = null;
             return;
         }
 
-        // Still inside jail → follow normally
+        // Move while following inside jail
         currentCharacter.style.left = (mouseX - 20) + "px";
         currentCharacter.style.top = (mouseY - 20) + "px";
         return;
     }
 
-    // Not trapped yet
-    if (centerInsideJail) {
+    // If pointer is inside jail on new character
+    if (insideJail) {
         currentCharacter.classList.add("trapped");
     }
 
-    // Follow pointer
+    // Move if following
     if (currentCharacter.classList.contains("follow")) {
         currentCharacter.style.left = (mouseX - 20) + "px";
         currentCharacter.style.top = (mouseY - 20) + "px";
@@ -89,7 +87,6 @@ document.addEventListener("keydown", function (event) {
 // ============================
 
 function createCharacter(letter) {
-
     if (currentCharacter) {
         currentCharacter.classList.remove("follow");
     }
@@ -102,8 +99,22 @@ function createCharacter(letter) {
 
     currentCharacter = div;
 
+    // Position first
     updateCharacterPosition();
-    checkIfInsideJail();
+
+    // Immediately check if the pointer is inside jail
+    const jailRect = inside.getBoundingClientRect();
+    const centerX = mouseX;
+    const centerY = mouseY;
+
+    if (
+        centerX >= jailRect.left &&
+        centerX <= jailRect.right &&
+        centerY >= jailRect.top &&
+        centerY <= jailRect.bottom
+    ) {
+        currentCharacter.classList.add("trapped");
+    }
 }
 
 
