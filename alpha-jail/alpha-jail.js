@@ -29,8 +29,6 @@ document.addEventListener("mousemove", function (event) {
     if (!currentCharacter) return;
 
     const jailRect = inside.getBoundingClientRect();
-
-    // center = pointer
     const centerX = mouseX;
     const centerY = mouseY;
 
@@ -39,7 +37,7 @@ document.addEventListener("mousemove", function (event) {
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    // If already trapped, detach when pointer leaves jail
+    // Already trapped
     if (currentCharacter.classList.contains("trapped")) {
         if (!insideJail) {
             currentCharacter.classList.remove("follow");
@@ -47,10 +45,11 @@ document.addEventListener("mousemove", function (event) {
             return;
         }
     } else if (insideJail) {
+        // Newly entered jail
         currentCharacter.classList.add("trapped");
     }
 
-    // Move the character if following
+    // Move character if following
     if (currentCharacter.classList.contains("follow")) {
         currentCharacter.style.left = (centerX - 20) + "px";
         currentCharacter.style.top = (centerY - 20) + "px";
@@ -87,28 +86,22 @@ function createCharacter(letter) {
     document.body.appendChild(div);
     currentCharacter = div;
 
+    // Position box so center = pointer
+    currentCharacter.style.left = (mouseX - 20) + "px";
+    currentCharacter.style.top = (mouseY - 20) + "px";
+
+    // Check if pointer (center) is inside jail
     const jailRect = inside.getBoundingClientRect();
+    const centerX = mouseX;
+    const centerY = mouseY;
 
-    // Center on pointer
-    let centerX = mouseX;
-    let centerY = mouseY;
-
-    // If pointer is inside jail, clamp to jail boundaries
     if (centerX >= jailRect.left &&
         centerX <= jailRect.right &&
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom) {
-
+        // pointer inside → immediately trapped
         currentCharacter.classList.add("trapped");
-
-        // Clamp the position so the character box is entirely within jail
-        centerX = Math.min(Math.max(centerX, jailRect.left + 20), jailRect.right - 20);
-        centerY = Math.min(Math.max(centerY, jailRect.top + 20), jailRect.bottom - 20);
     }
-
-    // Set visual position
-    currentCharacter.style.left = (centerX - 20) + "px";
-    currentCharacter.style.top = (centerY - 20) + "px";
 }
 
 // ============================
