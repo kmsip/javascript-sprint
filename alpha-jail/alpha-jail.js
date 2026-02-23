@@ -1,4 +1,4 @@
-// create zones dynamically
+
 const outside = document.createElement("div");
 outside.classList.add("zone", "outside");
 
@@ -19,7 +19,7 @@ let currentCharacter = null;
 
 
 // ============================
-// MOUSE MOVE (ONLY ONE LISTENER)
+// MOUSE MOVE
 // ============================
 
 document.addEventListener("mousemove", function (event) {
@@ -38,6 +38,13 @@ document.addEventListener("mousemove", function (event) {
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
+    // 🔥 If trapped and tries to leave → stop following
+    if (currentCharacter.classList.contains("trapped") && !insideJail) {
+        currentCharacter.classList.remove("follow");
+        currentCharacter = null;
+        return;
+    }
+
     // If entering jail → trap
     if (!currentCharacter.classList.contains("trapped") && insideJail) {
         currentCharacter.classList.add("trapped");
@@ -48,7 +55,6 @@ document.addEventListener("mousemove", function (event) {
         let newCenterX = centerX;
         let newCenterY = centerY;
 
-        // If trapped → clamp movement
         if (currentCharacter.classList.contains("trapped")) {
             newCenterX = Math.min(
                 Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
