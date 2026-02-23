@@ -29,42 +29,33 @@ document.addEventListener("mousemove", function (event) {
     if (!currentCharacter) return;
 
     const jailRect = inside.getBoundingClientRect();
+
+    // center = pointer
     const centerX = mouseX;
     const centerY = mouseY;
 
-    const insideJail =
-        centerX >= jailRect.left &&
+    const insideJail = centerX >= jailRect.left &&
         centerX <= jailRect.right &&
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    // Already trapped
+    // If already trapped, detach when pointer leaves jail
     if (currentCharacter.classList.contains("trapped")) {
         if (!insideJail) {
-            // Detach immediately at border
             currentCharacter.classList.remove("follow");
             currentCharacter = null;
             return;
         }
-
-        // Move while following inside jail
-        currentCharacter.style.left = (mouseX - 20) + "px";
-        currentCharacter.style.top = (mouseY - 20) + "px";
-        return;
-    }
-
-    // If pointer is inside jail on new character
-    if (insideJail) {
+    } else if (insideJail) {
         currentCharacter.classList.add("trapped");
     }
 
-    // Move if following
+    // Move the character if following
     if (currentCharacter.classList.contains("follow")) {
-        currentCharacter.style.left = (mouseX - 20) + "px";
-        currentCharacter.style.top = (mouseY - 20) + "px";
+        currentCharacter.style.left = (centerX - 20) + "px";
+        currentCharacter.style.top = (centerY - 20) + "px";
     }
 });
-
 
 // ============================
 // KEYBOARD
@@ -87,37 +78,30 @@ document.addEventListener("keydown", function (event) {
 // ============================
 
 function createCharacter(letter) {
-    if (currentCharacter) {
-        currentCharacter.classList.remove("follow");
-    }
+    if (currentCharacter) currentCharacter.classList.remove("follow");
 
     const div = document.createElement("div");
     div.classList.add("character", "follow");
     div.textContent = letter;
 
     document.body.appendChild(div);
-
     currentCharacter = div;
 
-    // Position first
-    updateCharacterPosition();
+    // Position box centered on mouse
+    currentCharacter.style.left = (mouseX - 20) + "px";
+    currentCharacter.style.top = (mouseY - 20) + "px";
 
-    // Immediately check if the pointer is inside jail
+    // Check if pointer (center) is inside jail — THIS is the key
     const jailRect = inside.getBoundingClientRect();
-    const centerX = mouseX;
-    const centerY = mouseY;
-
     if (
-        centerX >= jailRect.left &&
-        centerX <= jailRect.right &&
-        centerY >= jailRect.top &&
-        centerY <= jailRect.bottom
+        mouseX >= jailRect.left &&
+        mouseX <= jailRect.right &&
+        mouseY >= jailRect.top &&
+        mouseY <= jailRect.bottom
     ) {
         currentCharacter.classList.add("trapped");
     }
 }
-
-
 // ============================
 // POSITION UPDATE
 // ============================
