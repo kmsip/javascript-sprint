@@ -26,6 +26,8 @@ document.addEventListener("mousemove", function (event) {
     mouseX = event.clientX;
     mouseY = event.clientY;
 
+    if (!currentCharacter) return;
+
     const jailRect = inside.getBoundingClientRect();
     const centerX = mouseX;
     const centerY = mouseY;
@@ -36,17 +38,7 @@ document.addEventListener("mousemove", function (event) {
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom;
 
-    // 🔥 HARD RULE: if pointer outside jail, no trapped character may follow
-    if (!insideJail) {
-        document
-            .querySelectorAll(".character.trapped.follow")
-            .forEach(el => el.classList.remove("follow"));
-
-        currentCharacter = null;
-    }
-
-    if (!currentCharacter) return;
-
+    // If entering jail → trap
     if (!currentCharacter.classList.contains("trapped") && insideJail) {
         currentCharacter.classList.add("trapped");
     }
@@ -56,6 +48,7 @@ document.addEventListener("mousemove", function (event) {
         let newCenterX = centerX;
         let newCenterY = centerY;
 
+        // If trapped → clamp movement
         if (currentCharacter.classList.contains("trapped")) {
             newCenterX = Math.min(
                 Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
