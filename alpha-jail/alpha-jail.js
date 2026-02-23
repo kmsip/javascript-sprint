@@ -37,16 +37,35 @@ document.addEventListener("mousemove", function (event) {
         mouseY > jailRect.top &&
         mouseY < jailRect.bottom;
 
-    if (!insideJail && currentCharacter.classList.contains("trapped")) {
+    // If already trapped and trying to leave jail
+    if (currentCharacter.classList.contains("trapped") && !insideJail) {
+
+        // Clamp position to jail edge
+        const clampedX = Math.min(
+            Math.max(mouseX, jailRect.left),
+            jailRect.right
+        );
+
+        const clampedY = Math.min(
+            Math.max(mouseY, jailRect.top),
+            jailRect.bottom
+        );
+
+        currentCharacter.style.left = (clampedX - 20) + "px";
+        currentCharacter.style.top = (clampedY - 20) + "px";
+
         currentCharacter.classList.remove("follow");
         currentCharacter = null;
+
         return;
     }
 
+    // If entering jail
     if (insideJail) {
         currentCharacter.classList.add("trapped");
     }
 
+    // Move only if following
     if (currentCharacter && currentCharacter.classList.contains("follow")) {
         currentCharacter.style.left = (mouseX - 20) + "px";
         currentCharacter.style.top = (mouseY - 20) + "px";
