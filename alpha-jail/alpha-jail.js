@@ -87,21 +87,30 @@ function createCharacter(letter) {
     document.body.appendChild(div);
     currentCharacter = div;
 
-    // Position box centered on mouse
-    currentCharacter.style.left = (mouseX - 20) + "px";
-    currentCharacter.style.top = (mouseY - 20) + "px";
-
-    // Check if pointer (center) is inside jail — THIS is the key
     const jailRect = inside.getBoundingClientRect();
-    if (
-        mouseX >= jailRect.left &&
-        mouseX <= jailRect.right &&
-        mouseY >= jailRect.top &&
-        mouseY <= jailRect.bottom
-    ) {
+
+    // Center on pointer
+    let centerX = mouseX;
+    let centerY = mouseY;
+
+    // If pointer is inside jail, clamp to jail boundaries
+    if (centerX >= jailRect.left &&
+        centerX <= jailRect.right &&
+        centerY >= jailRect.top &&
+        centerY <= jailRect.bottom) {
+
         currentCharacter.classList.add("trapped");
+
+        // Clamp the position so the character box is entirely within jail
+        centerX = Math.min(Math.max(centerX, jailRect.left + 20), jailRect.right - 20);
+        centerY = Math.min(Math.max(centerY, jailRect.top + 20), jailRect.bottom - 20);
     }
+
+    // Set visual position
+    currentCharacter.style.left = (centerX - 20) + "px";
+    currentCharacter.style.top = (centerY - 20) + "px";
 }
+
 // ============================
 // POSITION UPDATE
 // ============================
