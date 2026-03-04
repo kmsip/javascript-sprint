@@ -1,4 +1,3 @@
-
 const outside = document.createElement("div");
 outside.classList.add("zone", "outside");
 
@@ -16,6 +15,9 @@ document.body.appendChild(inside);
 let mouseX = 0;
 let mouseY = 0;
 let currentCharacter = null;
+
+const CHARACTER_SIZE = 40;
+const BORDER_OFFSET = 1;   // 👈 NEW
 
 
 // ============================
@@ -41,7 +43,6 @@ document.addEventListener("mousemove", function (event) {
     // If trapped and tries to leave → remove follow
     if (currentCharacter.classList.contains("trapped") && !insideJail) {
         currentCharacter.classList.remove("follow");
-        // currentCharacter variable can stay; test only cares about classes
     }
 
     // If entering jail → trap
@@ -54,21 +55,25 @@ document.addEventListener("mousemove", function (event) {
         let newCenterY = centerY;
 
         if (currentCharacter.classList.contains("trapped")) {
-            // clamp full box inside jail
+            const HALF = CHARACTER_SIZE / 2;
+
+            // 👇 UPDATED clamp with 1px offset
             newCenterX = Math.min(
-                Math.max(newCenterX, jailRect.left + CHARACTER_SIZE / 2),
-                jailRect.right - CHARACTER_SIZE / 2
+                Math.max(newCenterX, jailRect.left + HALF + BORDER_OFFSET),
+                jailRect.right - HALF - BORDER_OFFSET
             );
+
             newCenterY = Math.min(
-                Math.max(newCenterY, jailRect.top + CHARACTER_SIZE / 2),
-                jailRect.bottom - CHARACTER_SIZE / 2
+                Math.max(newCenterY, jailRect.top + HALF + BORDER_OFFSET),
+                jailRect.bottom - HALF - BORDER_OFFSET
             );
         }
 
         currentCharacter.style.left = (newCenterX - CHARACTER_SIZE / 2) + "px";
-        currentCharacter.style.top = (newCenterY - CHARACTER_SIZE / 2) + "px";
+        currentCharacter.style.top  = (newCenterY - CHARACTER_SIZE / 2) + "px";
     }
 });
+
 
 // ============================
 // KEYBOARD
@@ -90,8 +95,6 @@ document.addEventListener("keydown", function (event) {
 // CREATE CHARACTER
 // ============================
 
-const CHARACTER_SIZE = 40;
-
 function createCharacter(letter) {
     document.querySelectorAll(".character.follow")
         .forEach(el => el.classList.remove("follow"));
@@ -107,41 +110,29 @@ function createCharacter(letter) {
     let centerX = mouseX;
     let centerY = mouseY;
 
-    // Check if pointer is inside jail
     if (centerX >= jailRect.left &&
         centerX <= jailRect.right &&
         centerY >= jailRect.top &&
         centerY <= jailRect.bottom) {
 
-        // Trapped immediately
         currentCharacter.classList.add("trapped");
 
-        // Clamp the character’s center inside jail
+        const HALF = CHARACTER_SIZE / 2;
+
+        // 👇 UPDATED clamp with 1px offset
         centerX = Math.min(
-            Math.max(centerX, jailRect.left + CHARACTER_SIZE / 2),
-            jailRect.right - CHARACTER_SIZE / 2
+            Math.max(centerX, jailRect.left + HALF + BORDER_OFFSET),
+            jailRect.right - HALF - BORDER_OFFSET
         );
 
         centerY = Math.min(
-            Math.max(centerY, jailRect.top + CHARACTER_SIZE / 2),
-            jailRect.bottom - CHARACTER_SIZE / 2
+            Math.max(centerY, jailRect.top + HALF + BORDER_OFFSET),
+            jailRect.bottom - HALF - BORDER_OFFSET
         );
     }
 
-    // Position character box so its center = pointer
     currentCharacter.style.left = (centerX - CHARACTER_SIZE / 2) + "px";
-    currentCharacter.style.top = (centerY - CHARACTER_SIZE / 2) + "px";
-}
-
-// ============================
-// POSITION UPDATE
-// ============================
-
-function updateCharacterPosition() {
-    if (!currentCharacter) return;
-
-    currentCharacter.style.left = (mouseX - 20) + "px";
-    currentCharacter.style.top = (mouseY - 20) + "px";
+    currentCharacter.style.top  = (centerY - CHARACTER_SIZE / 2) + "px";
 }
 
 
