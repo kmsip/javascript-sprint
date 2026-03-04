@@ -16,7 +16,7 @@ let mouseX = 0;
 let mouseY = 0;
 let currentCharacter = null;
 
-const CHARACTER_SIZE = 40;
+const CHARACTER_SIZE = 20;
 const BORDER_OFFSET = 1;   // 👈 NEW
 
 
